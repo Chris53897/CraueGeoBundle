@@ -3,6 +3,7 @@
 namespace Craue\GeoBundle\Tests;
 
 use Craue\GeoBundle\Entity\GeoPostalCode;
+use Doctrine\DBAL\Platforms\PostgreSQLPlatform;
 use Doctrine\ORM\EntityManager;
 use Doctrine\ORM\EntityRepository;
 use Doctrine\ORM\QueryBuilder;
@@ -18,8 +19,8 @@ use Symfony\Component\HttpKernel\KernelInterface;
  */
 abstract class IntegrationTestCase extends WebTestCase {
 
-	public const PLATFORM_MYSQL = 'mysql';
-	public const PLATFORM_POSTGRESQL = 'postgresql';
+	public const string PLATFORM_MYSQL = 'mysql';
+	public const string PLATFORM_POSTGRESQL = 'postgresql';
 
 	public static function getValidPlatformsWithRequiredExtensions(): array
     {
@@ -161,7 +162,7 @@ abstract class IntegrationTestCase extends WebTestCase {
 	 */
 	private function platformSupportsAliasInHavingClause(): bool
     {
-		return $this->getEntityManager()->getConnection()->getDatabasePlatform()->getName() !== self::PLATFORM_POSTGRESQL;
+		return $this->getEntityManager()->getConnection()->getDatabasePlatform() instanceof PostgreSQLPlatform;
 	}
 
 	/**
