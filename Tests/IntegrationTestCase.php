@@ -36,11 +36,20 @@ abstract class IntegrationTestCase extends WebTestCase {
 	private static array $databaseInitialized = [];
 
 	/**
-	 * @param string $testName The name of the test, set by PHPUnit when called directly as a {@code dataProvider}.
+	 * Data provider for tests using the default base config.
+	 *
+	 * @return array<int, array<int, mixed>>
+	 */
+	public static function getPlatformConfigs(): array
+    {
+		return self::getPlatformConfigsForBaseConfig('config.yml');
+	}
+
+	/**
 	 * @param string $baseConfig The base config filename.
 	 * @return array<int, array<int, mixed>>
 	 */
-	public static function getPlatformConfigs(string $testName="test", string $baseConfig = 'config.yml'): array
+	protected static function getPlatformConfigsForBaseConfig(string $baseConfig): array
     {
 		$testData = [];
 
@@ -56,7 +65,7 @@ abstract class IntegrationTestCase extends WebTestCase {
 		$testData = [];
 
 		foreach ($allTestData as $oneTestData) {
-			foreach (self::getPlatformConfigs('', $baseConfig) as $envConf) {
+			foreach (self::getPlatformConfigsForBaseConfig($baseConfig) as $envConf) {
 				$testData[] = array_merge($envConf, $oneTestData);
 			}
 		}

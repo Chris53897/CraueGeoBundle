@@ -5,14 +5,14 @@ namespace Craue\GeoBundle\Tests\Doctrine\Query\Mysql;
 use Craue\GeoBundle\Tests\IntegrationTestCase;
 use Doctrine\ORM\Query\QueryException;
 use Symfony\Component\Config\Definition\Exception\InvalidConfigurationException;
+use PHPUnit\Framework\Attributes\Group;
 
 /**
- * @group integration
- *
  * @author Christian Raue <christian.raue@gmail.com>
  * @copyright 2011-2022 Christian Raue
  * @license http://opensource.org/licenses/mit-license.php MIT License
  */
+#[Group('integration')]
 class FlavorTest extends IntegrationTestCase {
 
 	/**

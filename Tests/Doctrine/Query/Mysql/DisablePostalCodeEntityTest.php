@@ -4,21 +4,21 @@ namespace Craue\GeoBundle\Tests\Doctrine\Query\Mysql;
 
 use Craue\GeoBundle\Tests\IntegrationTestCase;
 use Doctrine\ORM\Mapping\MappingException;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Group;
 
 /**
- * @group integration
- *
  * @author Christian Raue <christian.raue@gmail.com>
  * @copyright 2011-2022 Christian Raue
  * @license http://opensource.org/licenses/mit-license.php MIT License
  */
+#[Group('integration')]
 class DisablePostalCodeEntityTest extends IntegrationTestCase {
 
 	/**
 	 * Ensure that the GeoPostalCode class is not registered as a Doctrine entity.
-	 *
-	 * @dataProvider dataDisablePostalCodeEntity
 	 */
+	#[DataProvider('dataDisablePostalCodeEntity')]
 	public function testDisablePostalCodeEntity($platform, $config, $requiredExtension): void
     {
 		$this->initClient($requiredExtension, ['environment' => 'disablePostalCodeEntity_' . $platform, 'config' => $config]);

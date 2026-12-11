@@ -3,14 +3,15 @@
 namespace Craue\GeoBundle\Tests\Doctrine\Query\Mysql;
 
 use Craue\GeoBundle\Tests\IntegrationTestCase;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Group;
 
 /**
- * @group integration
- *
  * @author Christian Raue <christian.raue@gmail.com>
  * @copyright 2011-2022 Christian Raue
  * @license http://opensource.org/licenses/mit-license.php MIT License
  */
+#[Group('integration')]
 class GeoDistanceTest extends IntegrationTestCase {
 
 	/**
@@ -33,9 +34,7 @@ class GeoDistanceTest extends IntegrationTestCase {
 		}
 	}
 
-	/**
-	 * @dataProvider dataGeoDistance
-	 */
+	#[DataProvider('dataGeoDistance')]
 	public function testGeoDistance($platform, $config, $requiredExtension,
 			$latOrigin, $lngOrigin, $latDestination, $lngDestination, $expectedDistance): void
     {
@@ -53,7 +52,7 @@ class GeoDistanceTest extends IntegrationTestCase {
 		$this->assertEquals($expectedDistance, $qb->getQuery()->getSingleScalarResult());
 	}
 
-	public function dataGeoDistance(): array
+	public static function dataGeoDistance(): array
     {
 		return self::duplicateTestDataForEachPlatform([
 			[52.392759, 13.065135, 52.392759, 13.065135, 0],

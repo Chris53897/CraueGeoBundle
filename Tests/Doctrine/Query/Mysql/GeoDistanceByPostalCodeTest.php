@@ -3,19 +3,18 @@
 namespace Craue\GeoBundle\Tests\Doctrine\Query\Mysql;
 
 use Craue\GeoBundle\Tests\IntegrationTestCase;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Group;
 
 /**
- * @group integration
- *
  * @author Christian Raue <christian.raue@gmail.com>
  * @copyright 2011-2022 Christian Raue
  * @license http://opensource.org/licenses/mit-license.php MIT License
  */
+#[Group('integration')]
 class GeoDistanceByPostalCodeTest extends IntegrationTestCase {
 
-	/**
-	 * @dataProvider getPlatformConfigs
-	 */
+	#[DataProvider('getPlatformConfigs')]
 	public function testNoResults($platform, $config, $requiredExtension): void
     {
 		$this->initClient($requiredExtension, ['environment' => $platform, 'config' => $config]);
@@ -25,9 +24,7 @@ class GeoDistanceByPostalCodeTest extends IntegrationTestCase {
 		$this->assertCount(0, $result);
 	}
 
-	/**
-	 * @dataProvider getPlatformConfigs
-	 */
+	#[DataProvider('getPlatformConfigs')]
 	public function testDistance($platform, $config, $requiredExtension): void
     {
 		$this->initClient($requiredExtension, ['environment' => $platform, 'config' => $config]);
@@ -42,9 +39,7 @@ class GeoDistanceByPostalCodeTest extends IntegrationTestCase {
 		$this->assertEquals(25.3249809334535, $result[1]['distance']);
 	}
 
-	/**
-	 * @dataProvider getPlatformConfigs
-	 */
+	#[DataProvider('getPlatformConfigs')]
 	public function testUnknownPostalCode_withRadius($platform, $config, $requiredExtension): void
     {
 		$this->initClient($requiredExtension, ['environment' => $platform, 'config' => $config]);
@@ -57,9 +52,7 @@ class GeoDistanceByPostalCodeTest extends IntegrationTestCase {
 		$this->assertCount(0, $result);
 	}
 
-	/**
-	 * @dataProvider getPlatformConfigs
-	 */
+	#[DataProvider('getPlatformConfigs')]
 	public function testUnknownPostalCode_withoutRadius($platform, $config, $requiredExtension): void
     {
 		$this->initClient($requiredExtension, ['environment' => $platform, 'config' => $config]);

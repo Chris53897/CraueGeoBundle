@@ -4,21 +4,21 @@ namespace Craue\GeoBundle\Tests\Doctrine\Query\Mysql;
 
 use Craue\GeoBundle\Doctrine\Query\Mysql\GeoDistance;
 use Craue\GeoBundle\Tests\IntegrationTestCase;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Group;
 
 /**
- * @group integration
- *
  * @author Christian Raue <christian.raue@gmail.com>
  * @copyright 2011-2022 Christian Raue
  * @license http://opensource.org/licenses/mit-license.php MIT License
  */
+#[Group('integration')]
 class CustomFunctionNameTest extends IntegrationTestCase {
 
 	/**
 	 * Ensure that custom function names will be used to register the corresponding functions.
-	 *
-	 * @dataProvider dataCustomFunctionName
 	 */
+	#[DataProvider('dataCustomFunctionName')]
 	public function testCustomFunctionName($platform, $config, $requiredExtension): void
     {
 		$this->initClient($requiredExtension, ['environment' => 'customFunctionName_' . $platform, 'config' => $config]);
@@ -38,9 +38,8 @@ class CustomFunctionNameTest extends IntegrationTestCase {
 
 	/**
 	 * Ensure that a user-defined function will override the bundle-defined default one to preserve BC.
-	 *
-	 * @dataProvider dataOverrideFunction
 	 */
+	#[DataProvider('dataOverrideFunction')]
 	public function testOverrideFunction($platform, $config, $requiredExtension): void
     {
 		$this->initClient($requiredExtension, ['environment' => 'overrideFunction_' . $platform, 'config' => $config]);

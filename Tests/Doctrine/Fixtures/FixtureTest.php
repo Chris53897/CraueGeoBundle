@@ -8,19 +8,18 @@ use Doctrine\Bundle\FixturesBundle\FixtureGroupInterface;
 use Doctrine\Bundle\FixturesBundle\Loader\SymfonyFixturesLoader;
 use Symfony\Bundle\FrameworkBundle\Console\Application;
 use Symfony\Component\Console\Tester\CommandTester;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Group;
 
 /**
- * @group integration
- *
  * @author Christian Raue <christian.raue@gmail.com>
  * @copyright 2011-2022 Christian Raue
  * @license http://opensource.org/licenses/mit-license.php MIT License
  */
+#[Group('integration')]
 class FixtureTest extends IntegrationTestCase {
 
-	/**
-	 * @dataProvider getPlatformConfigs
-	 */
+	#[DataProvider('getPlatformConfigs')]
 	public function testImportByUsingFixtureDirectly($platform, $config, $requiredExtension): void
     {
 		$this->initClient($requiredExtension, ['environment' => $platform, 'config' => $config]);
@@ -42,9 +41,7 @@ class FixtureTest extends IntegrationTestCase {
 		$this->assertCount(177, $this->getRepo()->findAll());
 	}
 
-	/**
-	 * @dataProvider dataImportByDoctrineFixturesBundle3Command
-	 */
+	#[DataProvider('dataImportByDoctrineFixturesBundle3Command')]
 	public function testImportByDoctrineFixturesBundle3Command($platform, $config, $requiredExtension): void
     {
 		$this->initClient($requiredExtension, ['environment' => 'fixtureAsAService_' . $platform, 'config' => $config]);
@@ -72,9 +69,7 @@ class FixtureTest extends IntegrationTestCase {
 		], 'config_fixtureAsAService.yml');
 	}
 
-	/**
-	 * @dataProvider dataImportByDoctrineFixturesBundle3CommandWithAutoRegistration
-	 */
+	#[DataProvider('dataImportByDoctrineFixturesBundle3CommandWithAutoRegistration')]
 	public function testImportByDoctrineFixturesBundle3CommandWithAutoRegistration($platform, $config, $requiredExtension): void
     {
 		$this->initClient($requiredExtension, ['environment' => 'fixtureAsAService_autoRegistration_' . $platform, 'config' => $config]);
@@ -95,7 +90,7 @@ class FixtureTest extends IntegrationTestCase {
 		$this->assertCount(177, $this->getRepo()->findAll());
 	}
 
-	public function dataImportByDoctrineFixturesBundle3CommandWithAutoRegistration(): array
+	public static function dataImportByDoctrineFixturesBundle3CommandWithAutoRegistration(): array
     {
 		return self::duplicateTestDataForEachPlatform([
 			[],

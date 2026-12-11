@@ -3,14 +3,15 @@
 namespace Craue\GeoBundle\Tests\Doctrine\Query\Mysql;
 
 use Craue\GeoBundle\Tests\IntegrationTestCase;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Group;
 
 /**
- * @group integration
- *
  * @author Christian Raue <christian.raue@gmail.com>
  * @copyright 2011-2022 Christian Raue
  * @license http://opensource.org/licenses/mit-license.php MIT License
  */
+#[Group('integration')]
 class TimingTest extends IntegrationTestCase {
 
 	public const NUMBER_OF_POIS = 50000;
@@ -35,9 +36,7 @@ class TimingTest extends IntegrationTestCase {
 		}
 	}
 
-	/**
-	 * @dataProvider getPlatformConfigs
-	 */
+	#[DataProvider('getPlatformConfigs')]
 	public function testTimingGeoDistance_withRadius($platform, $config, $requiredExtension): void
     {
 		$this->prepareDatabase($platform, $config, $requiredExtension);
@@ -50,9 +49,7 @@ class TimingTest extends IntegrationTestCase {
 		$this->assertCount(854, $result);
 	}
 
-	/**
-	 * @dataProvider getPlatformConfigs
-	 */
+	#[DataProvider('getPlatformConfigs')]
 	public function testTimingGeoDistance_withRadius_optimized($platform, $config, $requiredExtension): void
     {
 		$this->prepareDatabase($platform, $config, $requiredExtension);
@@ -65,9 +62,7 @@ class TimingTest extends IntegrationTestCase {
 		$this->assertCount(854, $result);
 	}
 
-	/**
-	 * @dataProvider getPlatformConfigs
-	 */
+	#[DataProvider('getPlatformConfigs')]
 	public function testTimingGeoDistance_withoutRadius($platform, $config, $requiredExtension): void
     {
 		$this->prepareDatabase($platform, $config, $requiredExtension);
@@ -80,9 +75,7 @@ class TimingTest extends IntegrationTestCase {
 		$this->assertCount(static::NUMBER_OF_POIS, $result);
 	}
 
-	/**
-	 * @dataProvider getPlatformConfigs
-	 */
+	#[DataProvider('getPlatformConfigs')]
 	public function testTimingGeoDistanceByPostalCode_withRadius($platform, $config, $requiredExtension): void
     {
 		$this->prepareDatabase($platform, $config, $requiredExtension);
@@ -95,9 +88,7 @@ class TimingTest extends IntegrationTestCase {
 		$this->assertCount(1703, $result);
 	}
 
-	/**
-	 * @dataProvider getPlatformConfigs
-	 */
+	#[DataProvider('getPlatformConfigs')]
 	public function testTimingGeoDistanceByPostalCode_withRadius_optimized($platform, $config, $requiredExtension): void
     {
 		$this->prepareDatabase($platform, $config, $requiredExtension);
@@ -110,9 +101,7 @@ class TimingTest extends IntegrationTestCase {
 		$this->assertCount(1703, $result);
 	}
 
-	/**
-	 * @dataProvider getPlatformConfigs
-	 */
+	#[DataProvider('getPlatformConfigs')]
 	public function testTimingGeoDistanceByPostalCode_withoutRadius($platform, $config, $requiredExtension): void
     {
 		$this->prepareDatabase($platform, $config, $requiredExtension);
