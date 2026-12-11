@@ -59,10 +59,10 @@ jobs:
     steps:
 
       # basically git clone
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
 
       - name: Cache dependencies
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ~/.composer/cache/files
           key: dependencies-php-${{ matrix.php }}-composer-${{ hashFiles('composer.json') }}
