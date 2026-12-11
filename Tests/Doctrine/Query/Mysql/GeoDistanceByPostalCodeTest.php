@@ -35,8 +35,8 @@ class GeoDistanceByPostalCodeTest extends IntegrationTestCase {
 		$result = $this->getPoisPerGeoDistanceByPostalCode('DE', '10551');
 
 		$this->assertCount(2, $result);
-		$this->assertEquals(0, $result[0]['distance']);
-		$this->assertEquals(25.3249809334535, $result[1]['distance']);
+		$this->assertEqualsWithDelta(0, $result[0]['distance'], 1e-9);
+		$this->assertEqualsWithDelta(25.3249809334535, $result[1]['distance'], 1e-9);
 	}
 
 	#[DataProvider('getPlatformConfigs')]

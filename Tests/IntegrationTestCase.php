@@ -171,7 +171,7 @@ abstract class IntegrationTestCase extends WebTestCase {
 	 */
 	private function platformSupportsAliasInHavingClause(): bool
     {
-		return $this->getEntityManager()->getConnection()->getDatabasePlatform() instanceof PostgreSQLPlatform;
+		return !($this->getEntityManager()->getConnection()->getDatabasePlatform() instanceof PostgreSQLPlatform);
 	}
 
 	/**

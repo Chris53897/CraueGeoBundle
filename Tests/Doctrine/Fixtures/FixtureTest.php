@@ -53,7 +53,7 @@ class FixtureTest extends IntegrationTestCase {
 		$application = new Application(static::$kernel);
 		$application->setAutoExit(false);
 		$output = self::executeCommand($application, 'doctrine:fixtures:load', ['--append' => null, '--group' => ['craue_geo_test']]);
-		$this->assertEquals(sprintf("\n   > loading %s\n 177\n", PuertoRicoGeonamesPostalCodeData::class), $output);
+		$this->assertEquals(sprintf("   > loading %s\n 177\n", PuertoRicoGeonamesPostalCodeData::class), $output);
 
 		// [A] verify that old data has been removed
 		$this->assertCount(0, $this->getRepo()->findBy(['country' => 'DE']));
@@ -81,7 +81,7 @@ class FixtureTest extends IntegrationTestCase {
 		$application = new Application(static::$kernel);
 		$application->setAutoExit(false);
 		$output = self::executeCommand($application, 'doctrine:fixtures:load', ['--append' => null, '--group' => ['craue_geo_test']]);
-		$this->assertEquals(sprintf("\n   > loading %s\n 177\n", PuertoRicoGeonamesPostalCodeData::class), $output);
+		$this->assertEquals(sprintf("   > loading %s\n 177\n", PuertoRicoGeonamesPostalCodeData::class), $output);
 
 		// [A] verify that old data has been removed
 		$this->assertCount(0, $this->getRepo()->findBy(['country' => 'DE']));

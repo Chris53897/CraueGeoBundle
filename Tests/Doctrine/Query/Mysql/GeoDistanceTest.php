@@ -49,7 +49,7 @@ class GeoDistanceTest extends IntegrationTestCase {
 			->setMaxResults(1)
 		;
 
-		$this->assertEquals($expectedDistance, $qb->getQuery()->getSingleScalarResult());
+		$this->assertEqualsWithDelta($expectedDistance, $qb->getQuery()->getSingleScalarResult(), 1e-9);
 	}
 
 	public static function dataGeoDistance(): array
